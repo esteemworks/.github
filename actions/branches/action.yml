@@ -1,0 +1,15 @@
+name: Session branches
+description: Deletes session branches whose commits are all on main. Never anything else.
+inputs:
+  prefixes:
+    description: Only branches with one of these beginnings
+    default: "ltu/ claude/ ccr-"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        GH_TOKEN: ${{ github.token }}
+        PREFIXES: ${{ inputs.prefixes }}
+        REPO: ${{ github.repository }}
+      run: bash "$GITHUB_ACTION_PATH/clean.sh"
